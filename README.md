@@ -5,9 +5,16 @@
 ## 3. Relevant Files
 
     Dag        
-        A. create_tables.sql = SQL CREATE queries used to create tables
-        B. udac_example_dag.py = Main DAG for Data Pipeline Project
+        A. create_tables.sql = SQL queries used to create & load the staging/fact/dimension tables
+        B. udac_example_dag.py = Main DAG configuration file to run in Airflow
     Plugins
         C. __init__.py
     Operators
-        D. __init__.py = Defines operators & helpers  
+        D. __init__.py = Defines operators & helpers
+        E. stage_redshift.py = Custom operator file that copies data from S3 to Redshift staging tables
+        F. load_fact.py = Custom operator file that executes the INSERT query from staging table into fact table
+        G. load_dimension.py = Custom operator file that executes the INSERT query from staging table into dimension tables
+        H. data_quality.py = Custome operator file for data quality check after pipeline execution
+    Helpers
+        I. __init.py
+        J. sql_queries.py = SQL queries for loading dimension tables
