@@ -5,7 +5,7 @@
 ## 3. Relevant Files
 
     Dag        
-    A. create_tables.sql = SQL CREATE queries used to create tables
-    B. udac_example_dag.py = Main DAG for Data Pipeline Project
+        A. create_tables.sql = SQL CREATE queries used to create tables
+        B. udac_example_dag.py = Main DAG for Data Pipeline Project
     Plugins
-    C. __init__.py
+        C. __init__.py
