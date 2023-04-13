@@ -16,5 +16,5 @@
         G. load_dimension.py = Custom operator file that executes the INSERT query from staging table into dimension tables
         H. data_quality.py = Custome operator file for data quality check after pipeline execution
     Helpers
-        I. __init.py
+        I. __init__.py
         J. sql_queries.py = SQL queries for loading dimension tables
