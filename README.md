@@ -9,3 +9,5 @@
         B. udac_example_dag.py = Main DAG for Data Pipeline Project
     Plugins
         C. __init__.py
+    Operators
+        D. __init__.py = Defines operators & helpers  
