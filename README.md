@@ -3,6 +3,7 @@
 &emsp;
 ## 2. Data Pipeline Design
 ## 3. Relevant Files
+
 Dag        
     A. create_tables.sql = SQL CREATE queries used to create tables
     B. udac_example_dag.py = Main DAG for Data Pipeline Project
