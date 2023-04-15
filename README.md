@@ -4,7 +4,7 @@
 ## 2. Data Pipeline Design
 ## 3. Relevant Files
 
-Dag        
+    Dag        
     A. create_tables.sql = SQL queries used to create staging/fact/dimension tables in Redshift
         B. udac_example_dag.py = Main DAG configuration file to run in Airflow
     Plugins
