@@ -1,6 +1,6 @@
 # <p align="center">Data Pipeline Project</p>
 ## 1. Project Purpose
-&emsp;The goal of this project is to create and automate/schedule a set of data pipelines using Apache Airflow for the client; Sparkify.  This method will allow automation and monitoring of their current data warehouse infrastructure.  Additionally, the new pipeline will be dynamic and built from reusable tasks with the capability to run backfills. Data quality measures will be implemented into the pipeline so that the client can expand on their analytical objectives and run tests against their datasets to catch any discrepancies.
+&emsp;The goal of this project is to create and automate/schedule a set of data pipelines using Apache Airflow for the client; Sparkify.  This method will allow automation and monitoring of their current data warehouse infrastructure. The new pipeline will be dynamic and built from reusable tasks with the capability to run backfills. Additionally, Data Quality measures will be implemented into the pipeline so that the client can expand on their analytical objectives and run tests against their datasets to catch any discrepancies.
 ## 2. Data Pipeline Design
 ## 3. Relevant Files
 
