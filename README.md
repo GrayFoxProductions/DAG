@@ -6,7 +6,7 @@
 ### Custom Operators  
 All of the operators and task instances run SQL statements against the Redshift database. However, parameters are used to build flexible, reusable, and configurable operators which can be later apply to many kinds of data pipelines with Redshift and with other databases. The pipeline consist of four custom operators.
 #### StageToRedshiftOperator
-The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator contains a templated field that allows it to load timestamped files from S3 based on the execution time and run backfills.
+The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field that allows it to load timestamped files from S3 based on the execution time and run backfills.
 #### LoadFactOperator
 The fact operators, utilize the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, that will contain the results of the transformation. Since Fact tables are usually so massive that they only records are appended to the existing table.
 #### LoadDimensionOperator 
