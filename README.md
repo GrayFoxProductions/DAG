@@ -10,7 +10,7 @@ The stage operator is able to load any JSON formatted files from S3 to Amazon Re
 #### LoadFactOperator
 The fact operator utilize the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, that will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
 #### LoadDimensionOperator 
-Dimension table loads by default, utilize a truncate-insert pattern where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate(boolean) that allows switching between insert modes when loading dimension tables.
+Dimension table loads by default, utilize a truncate-insert pattern where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate<em>(boolean)</em> that allows switching between insert modes when loading dimension tables.
 #### DataQualityOperator 
 This operator is used to run checks on the data directly. The operator's main function is to receive one or more SQL based test cases along with the expected results and execute the tests. For each test, the data quality test results are checked and the operator raises an exception and the task will retry and fail eventually if the data quality criteria is not met.
 
