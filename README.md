@@ -12,7 +12,7 @@ The fact operator utilize the SQL helper class to run data transformations. Most
 #### LoadDimensionOperator 
 Dimension table loads by default, utilize a truncate-insert pattern where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate<em>(boolean)</em> that allows switching between insert modes when loading dimension tables.
 #### DataQualityOperator 
-This operator is used to run checks on the data directly. The operator's main function is to receive one or more SQL based test cases along with the expected results and execute the tests. For each test, the data quality test results are checked and the operator raises an exception and the task will retry and fail eventually if the data quality criteria is not met.
+This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and the task will retry and fail eventually if the data quality criteria is not met.  
 
 
 ## 3. Relevant Files
