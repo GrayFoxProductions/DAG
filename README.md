@@ -4,11 +4,10 @@
 ## 2. Data Pipeline Design
 
 ### Custom Operators
-* `StageToRedshiftOperator` - Contains the DDL for all tables used in this projecs
-* `LoadFactOperator` - The DAG configuration file to run in Airflow
-* `LoadDimensionOperator` - Operator to read files from S3 and load into Redshift staging tables
-* `DataQualityOperator` - Operator to load the fact table in Redshift
-
+####`StageToRedshiftOperator` 
+####`LoadFactOperator` 
+####`LoadDimensionOperator` 
+####`DataQualityOperator` 
 
 
 ## 3. Relevant Files
