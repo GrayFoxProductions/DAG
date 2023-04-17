@@ -4,7 +4,7 @@
 ## 2. Data Pipeline Design
 
 ### Custom Operators  
-All of the operators and task instances run SQL statements against the Redshift database. However, parameters are used to build flexible, reusable, and configurable operators which can be later apply to many kinds of data pipelines with Redshift and with other databases. The pipeline consist of four custom operators.
+The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
 #### StageToRedshiftOperator
 The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field that allows it to load timestamped files from S3 based on the execution time and run backfills.
 #### LoadFactOperator
