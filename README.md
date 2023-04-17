@@ -4,10 +4,10 @@
 ## 2. Data Pipeline Design
 
 ### Custom Operators
-#### `StageToRedshiftOperator` 
-#### `LoadFactOperator` 
-#### `LoadDimensionOperator` 
-#### `DataQualityOperator` 
+#### StageToRedshiftOperator 
+#### LoadFactOperator 
+#### LoadDimensionOperator 
+#### DataQualityOperator 
 
 
 ## 3. Relevant Files
