@@ -4,6 +4,7 @@
 ## 2. Data Pipeline Design
 
 ### Custom Operators
+The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator contains a templated field that allows it to load timestamped files from S3 based on the execution time and run backfills.
 #### StageToRedshiftOperator 
 #### LoadFactOperator 
 #### LoadDimensionOperator 
