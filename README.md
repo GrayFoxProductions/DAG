@@ -6,7 +6,7 @@
 &emsp;The final table schema selected for the Data Pipeline is a STAR schema.  The pipeline will load song and log data in JSON format from S3 and process the data into analytics tables on Redshift allowing the Sparkify team to readily run queries to analyze user activity on their app.
 *<p align="center">Table 1. Final Schema Design</p>*
 
-&emsp;&emsp;&emsp;&emsp;&emsp;![Final Schema Layout](star schema.png)
+&emsp;&emsp;&emsp;&emsp;&emsp;![Final Schema Layout](starschema.png)
 
 ### Custom Operators  
 The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
