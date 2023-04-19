@@ -42,7 +42,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 
     DAG        
       A. create_tables.sql = SQL queries used to create staging/fact/dimension tables in Redshift
-      B. udac_example_dag.py = Main DAG configuration file listing tasks, operators used, and task dependencies to run in Airflow
+      B. udac_example_dag.py = Main DAG configuration file listing tasks and their dependencies with operators used to run in Airflow
     Plugins
       C. __init__.py
     Operators
