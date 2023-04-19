@@ -14,13 +14,16 @@
 ![DAG Task Flow](dagflow.png)
 ### Scripts Usage
 
-* `1. Begin Execution` - Contains the DDL for all tables used in this projecs
-* `udac_example_dag.py` - The DAG configuration file to run in Airflow
-* `stage_redshift.py` - Operator to read files from S3 and load into Redshift staging tables
-* `load_fact.py` - Operator to load the fact table in Redshift
-* `load_dimension.py` - Operator to read from staging tables and load the dimension tables in Redshift
-* `data_quality.py` - Operator for data quality checking
-* `
+* `Begin Execution` - Contains the DDL for all tables used in this projecs
+* `Stage_events` - The DAG configuration file to run in Airflow
+* `Stage_songs` - Operator to read files from S3 and load into Redshift staging tables
+* `Load_songplays_fact_table` - Operator to load the fact table in Redshift
+* `Load_song_dim_table` - Operator to read from staging tables and load the dimension tables in Redshift
+* `Load_user_dim_table` - Operator for data quality checking
+* `Load_artist_dim_table` -
+* `Load_time_dim_table - 
+* `Run_data_quality_checks - 
+* `End_execution -
 
 
 ### Custom Operators  
