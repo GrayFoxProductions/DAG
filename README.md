@@ -9,7 +9,7 @@
 &emsp;&emsp;&emsp;&emsp;&emsp;![Final Schema Layout](starschema.png)
 
 ## 3. Data Pipeline Method
-&emsp;&emsp;&emsp;&emsp;&emsp;![DAG Task Flow with Operators Applied](dagflow.png)
+&emsp;&emsp;&emsp;&emsp;&emsp;![DAG Task Flow](dagflow.png)
 ### Custom Operators  
 The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
 #### StageToRedshiftOperator
