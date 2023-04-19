@@ -24,7 +24,7 @@ Dimension table loads by default, utilize a truncate-insert pattern where the ta
 This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and fail eventually if the tables are empty since the data quality criteria is not met.  
 
 
-## 3. Relevant Files
+## 4. Relevant Files
 
     DAG        
       A. create_tables.sql = SQL queries used to create staging/fact/dimension tables in Redshift
