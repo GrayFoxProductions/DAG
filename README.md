@@ -10,9 +10,9 @@
 
 ## 3. Data Pipeline Method
 &emsp;For the ETL pipeline method, it will configure and schedule data pipelines with Apache Airflow to extract raw datasets from S3 to Redshift, transform and load data from two staging tables into one fact table and four dimension tables.  Four custom operators were created to perform and execute tasks such as staging the data, filling the data warehouse, and running data quality checks on the data as the final step. The tasks are linked displaying their dependencies at each step to achieve a coherent and sensible data flow within the pipeline to produce a DAG run.  Furthermore, SQL queries; create tables and transformation queries, are modularized for easy usability.
-*<p align="center">Figure 2. DAG Task Flow with Applied Operators </p>*
+*<p align="center">Figure 2. DAG Task Order with Applied Operators </p>*
 ![DAG Task Flow](dagflow.png)
-### Scripts Usage
+### DAG Task Order
 
 * `Begin Execution` - Contains the DDL for all tables used in this projecs
 * `Stage_events` - The DAG configuration file to run in Airflow
