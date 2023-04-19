@@ -4,13 +4,13 @@
 ## 2. Data Pipeline Design
 &emsp;The Data Pipeline design will utilize Apache Airflow to automate the running of an ETL pipeline.  Pipeline tasks will be created and stored in a DAG(Directed Acyclic Graph) which will be executed by Airflow.  By providing a rich user interface, Airflow will also make it easier to monitor the DAG and its workflow dependencies through user log reports, graphs, and monitors the execution of the jobs in real time.  Sparkify’s source data resides in S3 consisting of JSON logs of user activity in the application and JSON metadata about the songs the users listen to.  
 &emsp;The final table schema selected for the Data Pipeline is a STAR schema as it will allow for easy queries and fast aggregations.  Airflow will schedule, automate, and monitor the pipeline as it loads song and log data in JSON format from S3 and process the data into analytics tables on Redshift.
-*<p align="center">Table 1. Final Schema Design</p>*
+*<p align="center">Figure 1. Final Schema Design</p>*
 
 &emsp;&emsp;&emsp;&emsp;&emsp;![Final Schema Layout](starschema.png)
 
 ## 3. Data Pipeline Method
-
-&emsp;&emsp;&emsp;&emsp;&emsp;![DAG Task Flow with Applied Operators](dagflow.png)
+*<p align="center">Figure 2. DAG Task Flow with Applied Operators </p>*
+&emsp;&emsp;&emsp;&emsp;&emsp;![DAG Task Flow](dagflow.png)
 
 ### Custom Operators  
 The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
