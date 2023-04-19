@@ -21,9 +21,9 @@
 * `Load_song_dim_table` - Operator to read from staging tables and load the dimension tables in Redshift
 * `Load_user_dim_table` - Operator for data quality checking
 * `Load_artist_dim_table` -
-* `Load_time_dim_table - 
-* `Run_data_quality_checks - 
-* `End_execution -
+* `Load_time_dim_table` - 
+* `Run_data_quality_checks` - 
+* `End_execution` -
 
 
 ### Custom Operators  
