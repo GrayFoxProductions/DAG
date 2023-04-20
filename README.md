@@ -11,6 +11,19 @@
 ## 3. Data Pipeline Method
 &emsp;For the ETL pipeline method, it will configure and schedule data pipelines with Apache Airflow to extract raw datasets from S3 to Redshift, transform and load data from two staging tables into one fact table and four dimension tables.  Four custom operators were created to perform and execute tasks such as staging the data, filling the data warehouse, and running data quality checks on the data as the final step. The tasks are linked displaying their dependencies at each step to achieve a coherent and sensible data flow within the pipeline to produce a DAG run.  Furthermore, SQL queries; create tables and transformation queries, are modularized for easy usability.  
 &emsp;Customizations and configurations to the DAG are implemented in the DAG file by utilizing default arguments.  Specific configurations include the DAG not having dependencies on past runs`depends_on_past: False`, the tasks retries 3 times upon failure`retries: 3`, retries occur every 5 minutes`retry_delay: timedelta(minutes=5)`, catchup is off`catchup: False`, and email is not sent for retries`email_on_retry: False`.  
+
+### Custom Operators  
+The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
+#### StageToRedshiftOperator
+The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field of s3_key that allows it to load timestamped files from S3 based on the execution time and run backfills.
+#### LoadFactOperator
+The fact operator utilize the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, that will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
+#### LoadDimensionOperator 
+Dimension table loads by default, utilize a truncate-insert pattern where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate<em>(boolean)</em> that allows switching between insert modes when loading dimension tables.
+#### DataQualityOperator 
+This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and fail eventually if the tables are empty since the data quality criteria is not met.  
+
+
 *<p align="center">Figure 2. DAG Task Order with Applied Operators </p>*
 ![DAG Task Flow](dagflow.png)
 ### DAG Task Order
@@ -25,19 +38,6 @@
 * `Load_time_dim_table` - 
 * `Run_data_quality_checks` - 
 * `End_execution` -
-
-
-### Custom Operators  
-The custom built operators and all task instances run SQL statements against the Redshift database.  Parameters are used to build reusable and configurable operators which can be adapted to various types of data pipelines with Redshift and other databases.
-#### StageToRedshiftOperator
-The stage operator is able to load any JSON formatted files from S3 to Amazon Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field of s3_key that allows it to load timestamped files from S3 based on the execution time and run backfills.
-#### LoadFactOperator
-The fact operator utilize the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, that will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
-#### LoadDimensionOperator 
-Dimension table loads by default, utilize a truncate-insert pattern where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate<em>(boolean)</em> that allows switching between insert modes when loading dimension tables.
-#### DataQualityOperator 
-This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and fail eventually if the tables are empty since the data quality criteria is not met.  
-
 
 ## 4. Relevant Files
 
