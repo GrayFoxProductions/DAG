@@ -55,3 +55,5 @@ This operator is used to run checks on the data directly. The operator's main fu
     Helpers
       I. __init__.py
       J. sql_queries.py = SQL queries for loading dimension tables
+      
+ ## 5. Pipeline Execution
