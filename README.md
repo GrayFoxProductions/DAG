@@ -37,7 +37,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 * `Load_user_dim_table` - Takes information from Stage_events & Stage_songs table to insert data into users table.
 * `Load_song_dim_table` - Takes information from Stage_events & Stage_songs table to insert data into songs table.
 * `Load_time_dim_table` - Takes information from Stage_events & Stage_songs table to insert data into time table.
-* `Run_data_quality_checks` - This operation checks that the load operations have been correctly executed by checking that there is data in the songplays, artists, users, songs, & time table. 
+* `Run_data_quality_checks` - This operation confirms the load operations have been correctly executed by checking that there is data in the songplays, artists, users, songs, & time table. 
 * `End_execution` - Empty operator used to finalize the DAG
 
 ## 4. Relevant Files
