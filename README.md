@@ -33,9 +33,9 @@ This operator is used to run checks on the data directly. The operator's main fu
 * `Stage_songs` - 
 * `Stage_events` - 
 * `Load_songplays_fact_table` - 
-* `Load_song_dim_table` - 
+* `Load_artist_dim_table` - 
 * `Load_user_dim_table` - 
-* `Load_artist_dim_table` -
+* `Load_song_dim_table` -
 * `Load_time_dim_table` - 
 * `Run_data_quality_checks` - 
 * `End_execution` -
