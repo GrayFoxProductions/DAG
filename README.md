@@ -33,7 +33,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 * `Stage_songs` - Loads from S3 source JSON song_data to Stage_songs table in Redshift.
 * `Stage_events` - Loads from S3 source JSON log_data to Stage_events table in Redshift.  
 * `Load_songplays_fact_table` - Takes information from Stage_events & Stage_songs table to insert data into songplays table.
-* `Load_artist_dim_table` - 
+* `Load_artist_dim_table` - Takes information from Stage_events & Stage_songs table to insert data into artists table.
 * `Load_user_dim_table` - 
 * `Load_song_dim_table` -
 * `Load_time_dim_table` - 
