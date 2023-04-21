@@ -28,11 +28,11 @@ This operator is used to run checks on the data directly. The operator's main fu
 ![DAG Task Flow](dagflow.png)
 ### DAG Task Order
 
-* `Begin Execution` - Empty operator used to begin the DAG
-* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the create_table.sql
-* `Stage_songs` -  Data from S3 source JSON data copied to Stage_songs table in Redshift database
-* `Stage_events` - 
-* `Load_songplays_fact_table` - 
+* `Begin Execution` - Empty operator used to begin the DAG.
+* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the create_table.sql.
+* `Stage_songs` - Loads from S3 source JSON song_data to Stage_songs table in Redshift.
+* `Stage_events` - Loads from S3 source JSON log_data to Stage_events table in Redshift.  
+* `Load_songplays_fact_table` - Takes information from Stage_events & Stage_songs table to insert data into songplays table.
 * `Load_artist_dim_table` - 
 * `Load_user_dim_table` - 
 * `Load_song_dim_table` -
