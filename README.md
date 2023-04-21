@@ -30,11 +30,11 @@ This operator is used to run checks on the data directly. The operator's main fu
 
 * `Begin Execution` - Empty operator used to begin the DAG
 * `Create_tables` - 
-* `Stage_events` - The DAG configuration file to run in Airflow
-* `Stage_songs` - Operator to read files from S3 and load into Redshift staging tables
-* `Load_songplays_fact_table` - Operator to load the fact table in Redshift
-* `Load_song_dim_table` - Operator to read from staging tables and load the dimension tables in Redshift
-* `Load_user_dim_table` - Operator for data quality checking
+* `Stage_songs` - 
+* `Stage_events` - 
+* `Load_songplays_fact_table` - 
+* `Load_song_dim_table` - 
+* `Load_user_dim_table` - 
 * `Load_artist_dim_table` -
 * `Load_time_dim_table` - 
 * `Run_data_quality_checks` - 
