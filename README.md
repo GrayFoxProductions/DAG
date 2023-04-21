@@ -19,7 +19,7 @@ The stage operator is able to load any JSON formatted files from S3 to Redshift.
 #### LoadFactOperator
 The fact operator utilizes the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, which will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
 #### LoadDimensionOperator 
-Dimension table loads utilize a truncate-insert pattern by default where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; truncate<em>(boolean)</em>, that allows switching between insert modes when loading dimension tables.  
+Dimension table loads utilize a truncate-insert pattern by default where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; `truncate`<em>(boolean)</em>, that allows switching between insert modes when loading dimension tables.  
 #### DataQualityOperator 
 This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and fail eventually if the tables are empty and the data quality criteria is not met.  
 
@@ -29,7 +29,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 ### DAG Task Order
 
 * `Begin Execution` - Empty operator used to begin the DAG.
-* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the <em>create_table.sql</em>.  `IF NOT EXIST` clause added to prevent duplicate tables.
+* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the <em>create_table.sql</em> with `IF NOT EXIST` clause added to prevent duplicate tables.
 * `Stage_events` - Loads from S3 source JSON log_data to Stage_events table in Redshift.
 * `Stage_songs` - Loads from S3 source JSON song_data to Stage_songs table in Redshift.  
 * `Load_songplays_fact_table` - Takes information from Stage_events & Stage_songs table to insert data into songplays table.
