@@ -15,7 +15,7 @@
 ### Custom Operators  
 Parameters are used to build reusable and configurable operators which can be adapted to several types of data pipelines with Redshift and other databases.  The parameters are listed in each of the operators own file along with any custom functions.  In the main DAG file, parameter fields & keyword arguments are defined within the various tasks calling on the specific operator in order to achieve their desired task objective.  The custom-built operators and all task instances run SQL statements against the Redshift database.  
 #### StageToRedshiftOperator
-The stage operator is able to load any JSON formatted files from S3 to Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field of s3_key that allows it to load timestamped files from S3 based on the execution time and run backfills.
+The stage operator is able to load any JSON formatted files from S3 to Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field of <em>s3_key</em> that allows it to load timestamped files from S3 based on the execution time and run backfills.
 #### LoadFactOperator
 The fact operator utilizes the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, which will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
 #### LoadDimensionOperator 
@@ -29,7 +29,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 ### DAG Task Order
 
 * `Begin Execution` - Empty operator used to begin the DAG.
-* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the create_table.sql.
+* `Create_tables` - Staging, Fact, and Dimension tables of the data warehouse are defined and created by running all the create table statements written in the <em>create_table.sql</em>.
 * `Stage_events` - Loads from S3 source JSON log_data to Stage_events table in Redshift.
 * `Stage_songs` - Loads from S3 source JSON song_data to Stage_songs table in Redshift.  
 * `Load_songplays_fact_table` - Takes information from Stage_events & Stage_songs table to insert data into songplays table.
