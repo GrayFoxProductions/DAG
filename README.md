@@ -24,7 +24,7 @@ Dimension table loads utilize a truncate-insert pattern by default where the tar
 This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically checks to see if the tables contain data/rows to ensure a proper load has taken place.  For each test, the data quality test results are checked and the operator raises an exception and fail eventually if the tables are empty since the data quality criteria is not met.  
 
 
-*<p align="center">Figure 2. DAG Task Order with Applied Operators </p>*
+*<p align="center">Figure 2. DAG Task Order with Custom Operators </p>*
 ![DAG Task Flow](dagflow.png)
 ### DAG Task Order
 
