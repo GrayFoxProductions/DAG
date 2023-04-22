@@ -58,4 +58,4 @@ This operator is used to run checks on the data directly. The operator's main fu
       J. sql_queries.py = SQL queries for loading dimension tables
       
  ## 5. Data Pipeline Execution
-DAG can be executed either on a local machine with Apache Airflow installed or via Workspace
+<em>Note = DAG can be executed on a local machine with Apache Airflow installed or via Workspace.</em>
