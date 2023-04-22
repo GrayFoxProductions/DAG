@@ -62,7 +62,7 @@ This operator is used to run checks on the data directly. The operator's main fu
 1) Ensure all relevant files are in their proper folder locations.
 2) Create a new Redshift cluster in AWS and select 'Make Publicly Accessible'.
 3) Launch Airflow
-4) Under Admins&RARR;Connections: 
+4) Under Admins&rarr;Connections: 
     -create a new Connection for AWS_Credentials using Access Key ID & Secret Access Key.
     -create a new Connection for Redshift using newly created Redshift cluster info: endpoint,login & password
 5) Turn ON DAG and select REFRESH
