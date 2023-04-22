@@ -59,3 +59,11 @@ This operator is used to run checks on the data directly. The operator's main fu
       
  ## 5. Data Pipeline Execution
 <em>Note = DAG can be executed on a local machine with Apache Airflow installed or via Workspace.</em>
+-Ensure all relevant files are in their proper folder locations.
+-Create a new Redshift cluster in AWS and select 'Make Publicly Accessible'.
+-Launch Airflow
+-Under Admins&RARR;Connections: 
+    -create a new Connection for AWS_Credentials using Access Key ID & Secret Access Key.
+    -create a new Connection for Redshift using newly created Redshift cluster info: endpoint,login & password
+-Turn ON DAG and select REFRESH
+
