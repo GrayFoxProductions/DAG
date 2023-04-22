@@ -59,11 +59,12 @@ This operator is used to run checks on the data directly. The operator's main fu
       
  ## 5. Data Pipeline Execution
 <em>Note = DAG can be executed on a local machine with Apache Airflow installed or via Workspace.</em>
-1) Ensure all relevant files are in their proper folder locations.
-2) Create a new Redshift cluster in AWS and select 'Make Publicly Accessible'.
+1) Ensure all relevant files are in their proper folder locations
+2) Create a new Redshift cluster in AWS and select 'Make Publicly Accessible'
 3) Launch Airflow
 4) Under Admins&rarr;Connections:<br /> 
-    a) create a new Connection for AWS_Credentials using Access Key ID & Secret Access Key.<br />
-    b) create a new Connection for Redshift using newly created Redshift cluster info: endpoint,login & password
-5) Turn ON DAG and select REFRESH
+    a) Create a new Connection for AWS_Credentials using Access Key ID & Secret Access Key.<br />
+    b) Create a new Connection for Redshift using newly created Redshift cluster info: endpoint,login & password
+5) Turn ON DAG and select REFRESH to execute Pipeline
+6) To monitor DAG run, select the DAG file name on the main Airflow page.  The progress, task dependencies, and queued steps can be viewed various modes such as TREE or GRAPH view.  Detailed Logs are viewed by selecting the individual task and selecting View Log
 
