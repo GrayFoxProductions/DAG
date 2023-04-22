@@ -66,5 +66,5 @@ This operator is used to run checks on the data directly. The operator's main fu
     a) Create a new Connection for AWS_Credentials using Access Key ID & Secret Access Key.<br />
     b) Create a new Connection for Redshift using newly created Redshift cluster info: endpoint,login & password.
 5) Turn ON DAG and select REFRESH to execute Pipeline.
-6) To monitor DAG run, select the DAG file name on the main Airflow page.  DAG progress, task dependencies, and queued steps can be viewed in various modes such as TREE or GRAPH view.  Detailed Logs are viewed by selecting the individual task and selecting View Log.
+6) To monitor DAG run, select the DAG file name on the main Airflow page.  DAG progress, task dependencies, and queued steps can be viewed in various modes such as TREE or GRAPH view.  Detailed Logs are shown by selecting the individual task and selecting View Log.
 
