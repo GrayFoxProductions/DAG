@@ -35,7 +35,9 @@ class DataQualityOperator(BaseOperator):
 #       Parameters =    None
 #       Return =        None            
 
+        #Sets Redshift connection
         redshift = PostgresHook(postgres_conn_id=self.redshift_conn_id)          
+        #Executing quality check and acquiring expected results
         for check in self.dq_checks:
             sql = check.get('check_sql')
             exp_result = check.get('expected_result')
