@@ -7,7 +7,8 @@ class DataQualityOperator(BaseOperator):
 #       Description = Object contructor for a custom operator that loads data from Redshift staging tables to Fact table 
 #       Parameters = 
 #           * redshift_conn_id  --  Redshift connection ID
-#           * tables            --  Redshift target table name for quality check    
+#           * tables            --  Redshift target table name for quality check
+#           * dq_checks         --  Reference to SQL 'query_checks' values in main DAG file's default arguments
 #       Output = PASS | FAIL statement based on data quality checks
 
     ui_color = '#89DA59'
