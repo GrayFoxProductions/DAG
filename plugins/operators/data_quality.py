@@ -16,9 +16,11 @@ class DataQualityOperator(BaseOperator):
     def __init__(self,
                  redshift_conn_id,
                  tables,
+                 dq_checks=[],
                  *args, **kwargs):
 
         super(DataQualityOperator, self).__init__(*args, **kwargs)
+        self.dq_checks = dq_checks
         self.redshift_conn_id = redshift_conn_id
         self.tables = tables
 
@@ -29,20 +31,27 @@ class DataQualityOperator(BaseOperator):
        
         
     def execute(self, context):
-
 #       Description =   This execute function connects to Redshift, verifies data quality of loaded data in Redshift tables
 #       Parameters =    None
 #       Return =        None            
 
-        # Sets Redshift connection
-        redshift_hook = PostgresHook(self.redshift_conn_id)
-        
-        # Execute quality checks by verifying if returning table contains data or raise error statement if table contains zero rows
-        for table in self.tables:
-            records = redshift_hook.get_records(f"SELECT COUNT(*) FROM {table}")
-            if len(records) < 1 or len(records[0]) < 1:
-                raise ValueError(f"Data quality check failed. {table} returned no results")
-            num_records = records[0][0]
-            if num_records < 1:
-                raise ValueError(f"Data quality check failed. {table} contained 0 rows")
-            self.log.info(f"Data quality on table {table} check passed with {records[0][0]} records")
+        redshift = PostgresHook(postgres_conn_id=self.redshift_conn_id)          
+        for check in self.dq_checks:
+            sql = check.get('check_sql')
+            exp_result = check.get('expected_result')
+ 
+            records = redshift.get_records(sql)[0]
+    
+            error_count = 0
+ 
+            if exp_result != records[0]:
+                error_count += 1
+                failing_tests.append(sql)
+ 
+            if error_count > 0:
+                self.log.info('SQL Tests failed')
+                self.log.info(failing_tests)
+                raise ValueError('Data quality check failed')
+            
+            if error_count == 0:
+                self.log.info('SQL Tests Passed')
