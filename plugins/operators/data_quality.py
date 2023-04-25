@@ -51,9 +51,9 @@ class DataQualityOperator(BaseOperator):
                 failing_tests.append(sql)
  
             if error_count > 0:
-                self.log.info('Failed Data Quality SQL Test')
+                self.log.info('FAILED Data Quality SQL Test')
                 self.log.info(failing_tests)
-                raise ValueError('Failed Data Quality Check')
+                raise ValueError('FAILED Data Quality Check')
             
             if error_count == 0:
-                self.log.info('Passed Data Quality Test')
+                self.log.info('PASSED Data Quality Test')
