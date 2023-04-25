@@ -30,6 +30,13 @@ default_args = {
     'retry_delay': timedelta(minutes=5),
     'catchup': False,
     'email_on_retry': False,
+    'query_checks':[
+        {'check_sql': "SELECT COUNT(*) FROM users WHERE userid is null", 'expected_result':0},
+        {'check_sql': "SELECT COUNT(*) FROM songs WHERE songid is null", 'expected_result':0},
+        {'check_sql': "SELECT COUNT(*) FROM artists WHERE artistid is null", 'expected_result':0},
+        {'check_sql': "SELECT COUNT(*) FROM time WHERE start_time is null", 'expected_result':0},
+        {'check_sql': "SELECT COUNT(*) FROM songplays WHERE userid is null", 'expected_result':0}
+   ]
 }
 
 
@@ -119,6 +126,7 @@ run_quality_checks = DataQualityOperator(
     task_id='Run_data_quality_checks',
     dag=dag,
     redshift_conn_id="redshift",
+    dq_checks=default_args['query_checks'],
     tables=['songplays', 'users', 'songs', 'artists', 'time'],
 )
 
