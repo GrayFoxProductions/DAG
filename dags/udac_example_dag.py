@@ -123,7 +123,7 @@ load_time_dimension_table = LoadDimensionOperator(
     sql_query=SqlQueries.time_table_insert,
 )
 
-# Added dq_checks parameter which calls the lists of SQL queries held in the DAG default arguments and referred to within the DataQualityOperator
+# Added dq_checks which calls the lists of SQL queries held in the DAG default arguments and inherited within the DataQualityOperator
 run_quality_checks = DataQualityOperator(
     task_id='Run_data_quality_checks',
     dag=dag,
