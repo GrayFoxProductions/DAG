@@ -22,6 +22,7 @@ from airflow.operators import (StageToRedshiftOperator, LoadFactOperator,
 from helpers import SqlQueries
 
 # Default arguments to be applied to DAG
+# Added query_checks that lists the data quality SQL queries held within DAG's default argument 
 default_args = {
     'owner': 'udacity',
     'start_date': datetime(2018, 11, 1),
@@ -122,6 +123,7 @@ load_time_dimension_table = LoadDimensionOperator(
     sql_query=SqlQueries.time_table_insert,
 )
 
+# Added dq_checks parameter which calls the lists of SQL queries held in the DAG default arguments and referred to within the DataQualityOperator
 run_quality_checks = DataQualityOperator(
     task_id='Run_data_quality_checks',
     dag=dag,
