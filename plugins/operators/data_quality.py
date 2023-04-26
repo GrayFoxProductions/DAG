@@ -32,7 +32,8 @@ class DataQualityOperator(BaseOperator):
        
         
     def execute(self, context):
-#       Description =   This execute function connects to Redshift, verifies data quality of loaded data in Redshift tables
+#       Description =   This execute function connects to Redshift, verifies data quality of loaded data in Redshift tables by/
+#                       running a list of SQL queries to obtain 
 #       Parameters =    None
 #       Return =        None            
 
