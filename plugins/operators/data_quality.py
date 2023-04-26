@@ -8,7 +8,7 @@ class DataQualityOperator(BaseOperator):
 #       Parameters = 
 #           * redshift_conn_id  --  Redshift connection ID
 #           * tables            --  Redshift target table name for quality check
-#           * dq_checks         --  Reference to SQL 'query_checks' values in main DAG file's default arguments
+#           * dq_checks         --  Calling on SQL 'query_checks' values in main DAG file's default arguments
 #       Output = PASS | FAIL statement based on data quality checks
 
     ui_color = '#89DA59'
@@ -38,7 +38,7 @@ class DataQualityOperator(BaseOperator):
 
         #Sets Redshift connection
         redshift = PostgresHook(postgres_conn_id=self.redshift_conn_id)          
-        #Executing quality check and acquiring expected results
+        # Acquiring Expected Results and Executing Quality check
         for check in self.dq_checks:
             sql = check.get('check_sql')
             exp_result = check.get('expected_result')
