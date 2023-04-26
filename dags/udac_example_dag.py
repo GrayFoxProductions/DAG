@@ -9,7 +9,7 @@
 #   7) load_songs_dimension_table = Takes information for staging_events & staging_songs table to insert data into songs table 
 #   8) load_artists_dimension_table = Takes information for staging_events & staging_songs table to insert data into artists table 
 #   9) load_time_dimension_table = Takes information for staging_events & staging_songs table to insert data into time table
-#   10)run_quality_checks = Checks that there are data present in users, artists, songs, songplays, & time tables 
+#   10)run_quality_checks = Checks that there are data present in users, artists, songs, songplays, & time tables by comparing to expected results
 #   11)end_operator = Ends DAG
 
 from datetime import datetime, timedelta
