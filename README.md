@@ -21,7 +21,7 @@ The fact operator utilizes the SQL helper class to run data transformations. Mos
 #### LoadDimensionOperator 
 Dimension table loads utilize a truncate-insert pattern by default where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; `truncate`<em>(boolean)</em>, that allows switching between insert modes when loading dimension tables.  
 #### DataQualityOperator 
-This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically runs a list of SQL queries to check for both empty tables as well as expected results to ensure a proper load has taken place.  For each test, the data quality test results are checked along with the expected results and the operator raises an exception and fail eventually if the tables are empty and the data quality criteria is not met.  
+This operator is used to run checks on the data directly. The operator's main function is to receive a SQL based test case along with the expected results and execute the test.  The data quality test specifically runs a list of SQL queries to check for both empty tables as well as expected results to ensure a proper load has taken place.  For each test, the data quality results are checked, the operator raises an exception and fail eventually if the tables are empty, and the data quality criteria is not met.  
 
 
 *<p align="center">Figure 2. DAG Task Order with Custom Operators </p>*
