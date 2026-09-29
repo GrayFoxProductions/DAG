@@ -17,7 +17,7 @@
 #### StageToRedshiftOperator
 The stage operator is able to load any JSON formatted files from S3 to Redshift. The operator creates and runs a SQL COPY statement based on the parameters provided. The operator's parameters specify where in S3 the file is loaded and what is the target table. The stage operator also contains a templated field of `s3_key` that allows it to load timestamped files from S3 based on the execution time and run backfills.
 #### LoadFactOperator
-;The fact operator utilizes the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, which will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
+The fact operator utilizes the SQL helper class to run data transformations. Most of the logic is within the SQL transformations and the operator is expected to take as input a SQL statement and target database on which to run the query against. A target table is provided as a parameter, which will contain the results of the transformation. Due to the large size of Fact table, the records are appended to the existing table.
 #### LoadDimensionOperator 
 Dimension table loads utilize a truncate-insert pattern by default where the target table is emptied before the load due to the table's smaller size.  The operator takes in a parameter; `truncate`<em>(boolean)</em>, that allows switching between insert modes when loading dimension tables.  
 #### DataQualityOperator 
